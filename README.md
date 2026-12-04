@@ -2,7 +2,7 @@
 
 Official implementation of **Tail-class Quotient Routing (TQR)** for the paper:
 
-> *Beyond Frequency Imbalance: Correcting Co-occurrence Bias for Long-Tailed Multi-Label Recognition*
+> *TQR: Tail-Class Quotient Routing for Long-Tailed Multi-Label Recognition*
 
 TQR addresses co-occurrence imbalance at two coupled levels:
 
