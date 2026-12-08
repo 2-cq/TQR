@@ -4,27 +4,6 @@ Official implementation of **Tail-class Quotient Routing (TQR)** for the paper:
 
 > *TQR: Tail-Class Quotient Routing for Long-Tailed Multi-Label Recognition*
 
-TQR addresses co-occurrence imbalance at two coupled levels:
-
-- **Feature level:** parameter-free, two-pass quotient routing recovers tail-class visual cues from the residual feature space.
-- **Supervision level:** observation-corrected AP loss compensates for class-dependent observation probabilities.
-
-The canonical prediction fuses routed-local and direct-global scores with a fixed `fusion_beta`. Direct global-local fused logits guide the probe only.
-
-## Repository contents
-
-- `train_tqr.py`: canonical TQR training entry point.
-- `src/models/tqr.py`: TQR model and quotient-routing implementation.
-- `src/loss_functions/tqr_loss.py`: observation-corrected AP loss.
-- `experiments/tqr_train_utils.py`: shared dataset and training configuration.
-- `utils/LT_engine_tqr.py`: training and evaluation engine.
-- `experiments/ablations/`: component and transfer experiments used in the paper.
-- `experiments/visualization/`: routing-analysis and qualitative-visualization scripts.
-- `data/`: COCO-LT/VOC-LT split files, labels, captions, and class-frequency statistics.
-- `clip/`: the OpenAI CLIP code required by the cached text-feature initialization.
-
-Large image datasets, pretrained weights, checkpoints, generated figures, logs, and private project documents are intentionally excluded.
-
 ## Environment
 
 The reference environment uses Python 3.10, PyTorch 1.12.1, and torchvision 0.13.1.
@@ -134,7 +113,3 @@ Additional probe and score-fusion controls are available under `experiments/abla
 - Training requires CUDA; the reference code uses `torch.nn.DataParallel`.
 - CLIP participates only in cached text-feature initialization, not in training forward passes.
 - Downloaded data and weights are covered by their respective upstream terms.
-
-## Third-party code
-
-The `clip/` directory is derived from [OpenAI CLIP](https://github.com/openai/CLIP) at commit `d50d76d`.
