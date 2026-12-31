@@ -1,14 +1,32 @@
-# TQR
+# TQR: Tail-Class Quotient Routing for Long-Tailed Multi-Label Recognition
 
-Official implementation of **Tail-class Quotient Routing (TQR)** for the paper:
+**Accepted at [AAAI 2027 (AAAI-27)](https://aaai.org/conference/aaai/aaai-27/).**
 
-> *TQR: Tail-Class Quotient Routing for Long-Tailed Multi-Label Recognition*
+Official implementation of Tail-Class Quotient Routing (TQR).
+
+## Overview
+
+TQR addresses co-occurrence imbalance in long-tailed multi-label recognition at two levels:
+
+- **Feature level:** parameter-free, two-pass quotient routing recovers tail-class visual cues from the residual feature space.
+- **Supervision level:** an observation-corrected AP objective accounts for class-dependent observation probabilities.
+
+## Repository structure
+
+- [`train_tqr.py`](train_tqr.py): main training entry point.
+- [`src/models/tqr.py`](src/models/tqr.py): TQR model and quotient routing.
+- [`src/loss_functions/tqr_loss.py`](src/loss_functions/tqr_loss.py): observation-corrected AP loss.
+- [`experiments/ablations/`](experiments/ablations/): component and transfer experiments.
+- [`utils/LT_engine_tqr.py`](utils/LT_engine_tqr.py): training and evaluation.
+- [`data/`](data/): dataset splits, class labels, and data layout instructions.
 
 ## Environment
 
 The reference environment uses Python 3.10, PyTorch 1.12.1, and torchvision 0.13.1.
 
 ```bash
+git clone https://github.com/2-cq/TQR.git
+cd TQR
 pip install -r requirements.txt
 ```
 
@@ -66,14 +84,16 @@ TorchVision downloads its ResNet-50 weights automatically on first use if they a
 
 ## Main experiments
 
-COCO-LT uses 100 epochs and VOC-LT uses 80 epochs by default.
+COCO-LT uses 100 epochs and VOC-LT uses 80 epochs by default. Use a separate checkpoint directory for each run to avoid overwriting existing results.
 
 ```bash
 # COCO-LT
-python train_tqr.py --dataset coco-lt
+python train_tqr.py --dataset coco-lt \
+  --checkpoint-dir data/checkpoints/TQR_checkpoint/coco-lt
 
 # VOC-LT
-python train_tqr.py --dataset voc-lt
+python train_tqr.py --dataset voc-lt \
+  --checkpoint-dir data/checkpoints/TQR_checkpoint/voc-lt
 ```
 
 ## Ablations
@@ -94,7 +114,8 @@ python -m experiments.ablations.train_tqr_gl_route_asl --dataset coco-lt
 python -m experiments.ablations.train_tqr_gl_roe --dataset coco-lt
 
 # Full TQR
-python train_tqr.py --dataset coco-lt
+python train_tqr.py --dataset coco-lt \
+  --checkpoint-dir data/checkpoints/TQR_checkpoint/ablation-full-coco-lt
 ```
 
 Transfer experiments for the observation-corrected objective:
