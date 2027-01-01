@@ -1,7 +1,5 @@
 # TQR: Tail-Class Quotient Routing for Long-Tailed Multi-Label Recognition
 
-**Accepted at [AAAI 2027 (AAAI-27)](https://aaai.org/conference/aaai/aaai-27/).**
-
 Official implementation of Tail-Class Quotient Routing (TQR).
 
 ## Overview
